@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verificación de certificados – Tönnjes Card Latinoamérica</title>
+<style>
+ body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f4f6;color:#1c2120;
+      min-height:100vh;display:flex;align-items:center;justify-content:center}
+ .card{background:#fff;max-width:440px;width:90%;padding:32px 28px;border-top:8px solid #b00000;
+       box-shadow:0 4px 18px rgba(0,0,0,.08);text-align:center}
+ h1{color:#0f2a55;font-family:Georgia,serif;font-size:1.5rem;margin:0 0 8px}
+ p{color:#555;font-size:.95rem}
+ input{width:100%;box-sizing:border-box;padding:12px;font-size:1rem;border:1px solid #ccc;
+       text-transform:uppercase;margin:12px 0}
+ button{background:#b00000;color:#fff;border:0;padding:12px 20px;font-size:1rem;width:100%;cursor:pointer}
+ small{display:block;margin-top:18px;color:#888}
+</style></head><body><div class="card">
+<h1>Verificación de certificados</h1>
+<p>Capacitación Sistema de Control Vehicular Web (VCS Web) · Tönnjes Card Latinoamérica</p>
+<p>Escriba el <b>código de verificación</b> impreso sobre el QR de su certificado.</p>
+<input id="c" placeholder="TCL-VCSW-261123-001-xxxxxxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+<button id="b" onclick="ir()">Ver certificado</button>
+<div id="m" style="color:#b00000;font-size:.9rem;min-height:1.2em;margin-top:10px"></div>
+<small>También puede escanear el código QR. Compruebe que la dirección empiece con
+<b>tonnjes-latam.github.io/certificados-vcs-web</b> y que el nombre coincida con el del documento.</small>
+</div>
+<script>
+ var formato=/^TCL-VCSW-[0-9]{6}-[0-9]{3}-[0-9a-f]{16}$/;
+ function normalizar(t){t=t.trim().split(' ').join('');var i=t.lastIndexOf('-');
+   return i<0?t.toUpperCase():t.slice(0,i).toUpperCase()+'-'+t.slice(i+1).toLowerCase();}
+ function ir(){var c=normalizar(document.getElementById('c').value),m=document.getElementById('m');
+   if(!formato.test(c)){m.textContent='El código no tiene el formato correcto. Revíselo e intente de nuevo.';return;}
+   m.style.color='#555';m.textContent='Buscando…';
+   fetch(c+'.pdf',{method:'HEAD',cache:'no-store'}).then(function(r){
+     if(r.ok){location.href=c+'.pdf';}
+     else{m.style.color='#b00000';m.textContent='No existe un certificado con ese código.';}
+   }).catch(function(){location.href=c+'.pdf';});}
+ document.getElementById('c').addEventListener('keydown',function(e){if(e.key==='Enter')ir();});
+ var q=new URLSearchParams(location.search).get('codigo');if(q){document.getElementById('c').value=q;ir();}
+</script></body></html>
